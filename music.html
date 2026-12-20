@@ -6,158 +6,136 @@
   <title>Music — Manraj Thandi</title>
   <meta name="description" content="Albums I've listened to and loved.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="music.css">
 </head>
 <body>
-  <div class="layout">
-    <aside class="sidebar">
-      <header class="sidebar-header">
-      </header>
-      <nav class="nav" aria-label="Main navigation">
-        <span class="nav-label">Navigation</span>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="music.html" class="active">Music</a></li>
-          <li><a href="projects.html">Projects</a></li>
-        </ul>
-      </nav>
-      <div class="social">
-        <span class="nav-label">Find me on</span>
-        <ul>
-          <li><a href="https://github.com/Pocket-sys32" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://devpost.com/Pocket-sys32" target="_blank" rel="noopener">Devpost</a></li>
-          <li><a href="https://linkedin.com/in/manraj-thandi" target="_blank" rel="noopener">LinkedIn</a></li>
-        </ul>
+  <header>
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Manraj Thandi</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="music.html" aria-current="page">Music</a>
+      <a href="projects.html">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>On <em>rotation</em><span>.</span></h1>
+      <div class="controls">
+        <output id="position"></output>
+        <button data-step="-1" aria-label="Previous album">←</button>
+        <button data-step="1" aria-label="Next album">→</button>
       </div>
-    </aside>
+    </div>
 
-    <main class="content">
-      <section class="section music-section">
-        <div class="bookshelf">
-          <div class="shelf-viewport">
-            <button class="shelf-scroll shelf-scroll-left" type="button" aria-label="Previous album">‹</button>
-            <div class="shelf-view">
-              <div class="shelf-track" id="shelfTrack">
-                <a href="#music-playboi-carti" class="album-book active" data-album="playboi-carti" style="--cover-url: url('covers/playboi-carti.webp')">
-                  <span class="book-spine"><span class="spine-title">Playboi Carti</span></span>
-                  <span class="book-cover"><img width="210" height="210" decoding="async" fetchpriority="high" src="covers/playboi-carti.webp" alt="Playboi Carti"></span>
-                </a>
-                <a href="#music-die-lit" class="album-book" data-album="die-lit" style="--cover-url: url('covers/die-lit.webp')">
-                  <span class="book-spine"><span class="spine-title">Die Lit</span></span>
-                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/die-lit.webp" alt="Die Lit"></span>
-                </a>
-                <a href="#music-whole-lotta-red" class="album-book" data-album="whole-lotta-red" style="--cover-url: url('covers/whole-lotta-red.webp')">
-                  <span class="book-spine"><span class="spine-title">Whole Lotta Red</span></span>
-                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/whole-lotta-red.webp" alt="Whole Lotta Red"></span>
-                </a>
-                <a href="#music-music" class="album-book" data-album="music" style="--cover-url: url('covers/music.webp')">
-                  <span class="book-spine"><span class="spine-title">Music</span></span>
-                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/music.webp" alt="Music"></span>
-                </a>
-                <a href="#music-pink-heartz" class="album-book" data-album="pink-heartz" style="--cover-url: url('covers/pink-heartz.webp')">
-                  <span class="book-spine"><span class="spine-title">Pink Heartz</span></span>
-                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/pink-heartz.webp" alt="Pink Heartz"></span>
-                </a>
-                <a href="#music-rodeo" class="album-book" data-album="rodeo" style="--cover-url: url('covers/rodeo.webp')">
-                  <span class="book-spine"><span class="spine-title">Rodeo</span></span>
-                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/rodeo.webp" alt="Rodeo"></span>
-                </a>
-                <a href="#music-birds-in-the-trap" class="album-book" data-album="birds-in-the-trap" style="--cover-url: url('covers/birds-in-the-trap.webp')">
-                  <span class="book-spine"><span class="spine-title">Birds in the Trap Sing McKnight</span></span>
-                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/birds-in-the-trap.webp" alt="Birds in the Trap Sing McKnight"></span>
-                </a>
-                <a href="#music-astroworld" class="album-book" data-album="astroworld" style="--cover-url: url('covers/astroworld.webp')">
-                  <span class="book-spine"><span class="spine-title">Astroworld</span></span>
-                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/astroworld.webp" alt="Astroworld"></span>
-                </a>
-                <a href="#music-utopia" class="album-book" data-album="utopia" style="--cover-url: url('covers/utopia.webp')">
-                  <span class="book-spine"><span class="spine-title">Utopia</span></span>
-                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/utopia.webp" alt="Utopia"></span>
-                </a>
-              </div>
-            </div>
-            <button class="shelf-scroll shelf-scroll-right" type="button" aria-label="Next album">›</button>
-          </div>
-          <div class="shelf-surface"></div>
+    <section class="studio" aria-label="Record player">
+      <div class="deck">
+        <div class="face">
+          <button id="record" aria-label="Open liner notes">
+            <span class="vinyl"><img alt="" src="covers/playboi-carti.webp" fetchpriority="high"></span>
+          </button>
+          <button id="arm" aria-label="Lower tonearm and spin record" title="Lower or lift the tonearm">
+            <svg viewBox="0 0 90 340" aria-hidden="true">
+              <defs>
+                <linearGradient id="chrome">
+                  <stop stop-color="#414141"/><stop offset=".18" stop-color="#bbb"/>
+                  <stop offset=".38" stop-color="white"/><stop offset=".68" stop-color="#888"/>
+                  <stop offset="1" stop-color="#353535"/>
+                </linearGradient>
+              </defs>
+              <circle cx="45" cy="65" r="43" fill="#252524"/>
+              <circle cx="45" cy="65" r="39" fill="url(#chrome)"/>
+              <circle cx="45" cy="65" r="32" fill="#383837"/>
+              <g class="wand">
+                <rect x="39" y="15" width="12" height="255" fill="url(#chrome)"/>
+                <rect x="25" y="3" width="40" height="29" rx="4" fill="url(#chrome)"/>
+                <path d="M25 9h40M25 14h40M25 19h40" stroke="#111" opacity=".4"/>
+                <rect x="22" y="41" width="46" height="47" rx="7" fill="#171715"/>
+                <circle cx="45" cy="65" r="17" fill="url(#chrome)"/>
+                <circle cx="45" cy="65" r="9" fill="#292928"/>
+                <rect x="35" y="251" width="20" height="19" rx="2" fill="#212120"/>
+                <path d="M35 269h20l7 18v43H28v-43Z" fill="#272724"/>
+                <path d="M33 295h24M33 301h24M33 307h24M33 313h24" stroke="#555" stroke-width="2"/>
+                <path d="M60 286h23" stroke="#222" stroke-width="6"/>
+                <rect x="29" y="323" width="32" height="10" rx="1" fill="#e44922"/>
+              </g>
+            </svg>
+          </button>
+          <button id="motor" aria-pressed="false" title="Toggle vinyl animation">Spin</button>
+          <button id="speed" aria-label="33⅓ RPM, switch to 45">33⅓ RPM</button>
+          <span class="model">MT–01</span>
         </div>
+      </div>
+      <div class="jacket" aria-live="polite">
+        <button class="art" aria-label="Open liner notes"><img src="covers/playboi-carti.webp" alt=""></button>
+        <h2 id="title"></h2>
+        <p id="artist"></p>
+        <button class="notes">Liner notes <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
 
-        <div class="album-detail" id="albumDetail" aria-live="polite">
-          <article class="album-review active" id="playboi-carti" data-album="playboi-carti">
-            <div class="album-review-text">
-              <h3>Self Titled</h3>
-              <p class="album-meta">By: Playboi Carti • 2017 • 6.5/10</p>
-              <p>A really solid debut album, thought the production was good but there were some dull sounding tracks. Overall impressed, my favorite would have to be location.</p>
-            </div>
-          </article>
-          <article class="album-review" id="die-lit" data-album="die-lit">
-            <div class="album-review-text">
-              <h3>Die Lit</h3>
-              <p class="album-meta">By: Playboi Carti • 2018 • 7.5/10</p>
-              <p>Production was really good, and the features also were a great addition. There are definitely still some filler tracks, but the features make up for it.</p>
-            </div>
-          </article>
-          <article class="album-review" id="whole-lotta-red" data-album="whole-lotta-red">
-            <div class="album-review-text">
-              <h3>Whole Lotta Red</h3>
-              <p class="album-meta">By: Playboi Carti • 2020</p>
-              <p>Raw, punk-inspired sound. Debuted at number one. A bold shift in direction that divided and defined a generation.</p>
-            </div>
-          </article>
-          <article class="album-review" id="music" data-album="music">
-            <div class="album-review-text">
-              <h3>Music</h3>
-              <p class="album-meta">By: Playboi Carti • 2025</p>
-              <p>His long-awaited third studio album.</p>
-            </div>
-          </article>
-          <article class="album-review" id="pink-heartz" data-album="pink-heartz">
-            <div class="album-review-text">
-              <h3>Pink Heartz</h3>
-              <p class="album-meta">By: SoFaygo • 2022</p>
-              <p>Debut studio album executively produced by Travis Scott. Features Ken Carson, Lil Uzi Vert, Don Toliver, and Gunna.</p>
-            </div>
-          </article>
-          <article class="album-review" id="rodeo" data-album="rodeo">
-            <div class="album-review-text">
-              <h3>Rodeo</h3>
-              <p class="album-meta">By: Travis Scott • 2015</p>
-              <p>Travis's debut album. "Antidote" and the cinematic production set the tone for everything that followed.</p>
-            </div>
-          </article>
-          <article class="album-review" id="birds-in-the-trap" data-album="birds-in-the-trap">
-            <div class="album-review-text">
-              <h3>Birds in the Trap Sing McKnight</h3>
-              <p class="album-meta">By: Travis Scott • 2016</p>
-              <p>"Goosebumps" with Kendrick Lamar. His first Billboard 200 number one.</p>
-            </div>
-          </article>
-          <article class="album-review" id="astroworld" data-album="astroworld">
-            <div class="album-review-text">
-              <h3>Astroworld</h3>
-              <p class="album-meta">By: Travis Scott • 2018</p>
-              <p>His magnum opus. Widespread critical acclaim and the peak of his creative vision.</p>
-            </div>
-          </article>
-          <article class="album-review" id="utopia" data-album="utopia">
-            <div class="album-review-text">
-              <h3>Utopia</h3>
-              <p class="album-meta">By: Travis Scott • 2023</p>
-              <p>His fourth consecutive number-one album. Ambitious scope and evolved production.</p>
-            </div>
-          </article>
-        </div>
-      </section>
+    <section class="collection" aria-label="Record collection">
+      <h2>Record collection</h2>
+      <div class="crate">
+        <button class="sleeve" data-album="playboi-carti" data-artist="Playboi Carti" data-year="2017" data-rating="6.5/10" title="Self Titled — Playboi Carti">
+          <img src="covers/playboi-carti.webp" width="120" height="120" alt="Self Titled">
+          <span hidden>A really solid debut album, thought the production was good but there were some dull sounding tracks. Overall impressed, my favorite would have to be location.</span>
+        </button>
+        <button class="sleeve" data-album="die-lit" data-artist="Playboi Carti" data-year="2018" data-rating="7.5/10" title="Die Lit — Playboi Carti">
+          <img src="covers/die-lit.webp" width="120" height="120" alt="Die Lit">
+          <span hidden>Production was really good, and the features also were a great addition. There are definitely still some filler tracks, but the features make up for it.</span>
+        </button>
+        <button class="sleeve" data-album="whole-lotta-red" data-artist="Playboi Carti" data-year="2020" data-rating="" title="Whole Lotta Red — Playboi Carti">
+          <img src="covers/whole-lotta-red.webp" width="120" height="120" alt="Whole Lotta Red">
+          <span hidden>Raw, punk-inspired sound. Debuted at number one. A bold shift in direction that divided and defined a generation.</span>
+        </button>
+        <button class="sleeve" data-album="music" data-artist="Playboi Carti" data-year="2025" data-rating="" title="Music — Playboi Carti">
+          <img src="covers/music.webp" width="120" height="120" alt="Music">
+          <span hidden>His long-awaited third studio album.</span>
+        </button>
+        <button class="sleeve" data-album="pink-heartz" data-artist="SoFaygo" data-year="2022" data-rating="" title="Pink Heartz — SoFaygo">
+          <img src="covers/pink-heartz.webp" width="120" height="120" alt="Pink Heartz">
+          <span hidden>Debut studio album executively produced by Travis Scott. Features Ken Carson, Lil Uzi Vert, Don Toliver, and Gunna.</span>
+        </button>
+        <button class="sleeve" data-album="rodeo" data-artist="Travis Scott" data-year="2015" data-rating="" title="Rodeo — Travis Scott">
+          <img src="covers/rodeo.webp" width="120" height="120" alt="Rodeo">
+          <span hidden>Travis's debut album. "Antidote" and the cinematic production set the tone for everything that followed.</span>
+        </button>
+        <button class="sleeve" data-album="birds-in-the-trap" data-artist="Travis Scott" data-year="2016" data-rating="" title="Birds in the Trap Sing McKnight — Travis Scott">
+          <img src="covers/birds-in-the-trap.webp" width="120" height="120" alt="Birds in the Trap Sing McKnight">
+          <span hidden>"Goosebumps" with Kendrick Lamar. His first Billboard 200 number one.</span>
+        </button>
+        <button class="sleeve" data-album="astroworld" data-artist="Travis Scott" data-year="2018" data-rating="" title="Astroworld — Travis Scott">
+          <img src="covers/astroworld.webp" width="120" height="120" alt="Astroworld">
+          <span hidden>His magnum opus. Widespread critical acclaim and the peak of his creative vision.</span>
+        </button>
+        <button class="sleeve" data-album="utopia" data-artist="Travis Scott" data-year="2023" data-rating="" title="Utopia — Travis Scott">
+          <img src="covers/utopia.webp" width="120" height="120" alt="Utopia">
+          <span hidden>His fourth consecutive number-one album. Ambitious scope and evolved production.</span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <small>© 2026 Manraj Thandi</small>
+    <a href="https://github.com/Pocket-sys32">GitHub</a>
+    <a href="https://devpost.com/Pocket-sys32">Devpost</a>
+    <a href="https://linkedin.com/in/manraj-thandi">LinkedIn</a>
+  </footer>
 
-      <footer class="main-footer">
-        <p>© 2026 Manraj Thandi</p>
-      </footer>
-    </main>
-  </div>
-
-  <script src="script.js"></script>
+  <dialog aria-labelledby="noteTitle">
+    <form method="dialog"><button aria-label="Close liner notes" autofocus>×</button></form>
+    <img alt="">
+    <div class="paper">
+      <div class="eyebrow">Liner notes <strong id="rating"></strong></div>
+      <h2 id="noteTitle"></h2>
+      <p id="credit"></p>
+      <p id="review"></p>
+      <div class="controls">
+        <button data-step="-1" aria-label="Previous album">←</button>
+        <button data-step="1" aria-label="Next album">→</button>
+      </div>
+    </div>
+  </dialog>
   <script src="music.js"></script>
 </body>
 </html>

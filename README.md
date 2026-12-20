@@ -7,9 +7,10 @@ Personal website that is inspired by https://adammaj.com/
 
 ## Music artwork
 
-The shelf uses local square WebP files in `covers/`. Use the album's
-`data-album` value as the filename and reference the same file for the
-spine and front. The front displays at up to 210 CSS pixels per side.
+The turntable uses local square WebP files in `covers/`. Use the album’s
+`data-album` value as the filename. Add a sleeve button to the collection
+with the title, artist, year, optional rating and review. The label, jacket
+and liner notes read from that button.
 
 Cover art belongs to the respective rights holders. Source copies for the reviews
 came from [nt-ossas/guess](https://github.com/nt-ossas/guess/tree/HEAD/img),
