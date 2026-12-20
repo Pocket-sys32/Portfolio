@@ -7,10 +7,10 @@ Personal website that is inspired by https://adammaj.com/
 
 ## Music artwork
 
-The turntable uses local square WebP files in `covers/`. Use the album’s
-`data-album` value as the filename. Add a sleeve button to the collection
-with the title, artist, year, optional rating and review. The label, jacket
-and liner notes read from that button.
+The archive uses square WebP files in `covers/`. Copy a `.file` button in
+`music.html` to add an album, updating its number, album slug, artist, year,
+image, title, score and review. Remove the `unrated` class when adding a score.
+The `#music-<slug>` link opens the record directly.
 
 Cover art belongs to the respective rights holders. Source copies for the reviews
 came from [nt-ossas/guess](https://github.com/nt-ossas/guess/tree/HEAD/img),

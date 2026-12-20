@@ -6,136 +6,131 @@
   <title>Music — Manraj Thandi</title>
   <meta name="description" content="Albums I've listened to and loved.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="music.css">
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html"><span aria-hidden="true"></span>Manraj Thandi</a>
-    <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="music.html" aria-current="page">Music</a>
-      <a href="projects.html">Projects</a>
-    </nav>
-  </header>
-  <main>
-    <div class="heading">
-      <h1>On <em>rotation</em><span>.</span></h1>
-      <div class="controls">
-        <output id="position"></output>
-        <button data-step="-1" aria-label="Previous album">←</button>
-        <button data-step="1" aria-label="Next album">→</button>
+  <div class="layout">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+      </header>
+      <nav class="nav" aria-label="Main navigation">
+        <span class="nav-label">Navigation</span>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="music.html" class="active" aria-current="page">Music</a></li>
+          <li><a href="projects.html">Projects</a></li>
+        </ul>
+      </nav>
+      <div class="social">
+        <span class="nav-label">Find me on</span>
+        <ul>
+          <li><a href="https://github.com/Pocket-sys32" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://devpost.com/Pocket-sys32" target="_blank" rel="noopener">Devpost</a></li>
+          <li><a href="https://linkedin.com/in/manraj-thandi" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
       </div>
-    </div>
+    </aside>
 
-    <section class="studio" aria-label="Record player">
-      <div class="deck">
-        <div class="face">
-          <button id="record" aria-label="Open liner notes">
-            <span class="vinyl"><img alt="" src="covers/playboi-carti.webp" fetchpriority="high"></span>
-          </button>
-          <button id="arm" aria-label="Lower tonearm and spin record" title="Lower or lift the tonearm">
-            <svg viewBox="0 0 90 340" aria-hidden="true">
-              <defs>
-                <linearGradient id="chrome">
-                  <stop stop-color="#414141"/><stop offset=".18" stop-color="#bbb"/>
-                  <stop offset=".38" stop-color="white"/><stop offset=".68" stop-color="#888"/>
-                  <stop offset="1" stop-color="#353535"/>
-                </linearGradient>
-              </defs>
-              <circle cx="45" cy="65" r="43" fill="#252524"/>
-              <circle cx="45" cy="65" r="39" fill="url(#chrome)"/>
-              <circle cx="45" cy="65" r="32" fill="#383837"/>
-              <g class="wand">
-                <rect x="39" y="15" width="12" height="255" fill="url(#chrome)"/>
-                <rect x="25" y="3" width="40" height="29" rx="4" fill="url(#chrome)"/>
-                <path d="M25 9h40M25 14h40M25 19h40" stroke="#111" opacity=".4"/>
-                <rect x="22" y="41" width="46" height="47" rx="7" fill="#171715"/>
-                <circle cx="45" cy="65" r="17" fill="url(#chrome)"/>
-                <circle cx="45" cy="65" r="9" fill="#292928"/>
-                <rect x="35" y="251" width="20" height="19" rx="2" fill="#212120"/>
-                <path d="M35 269h20l7 18v43H28v-43Z" fill="#272724"/>
-                <path d="M33 295h24M33 301h24M33 307h24M33 313h24" stroke="#555" stroke-width="2"/>
-                <path d="M60 286h23" stroke="#222" stroke-width="6"/>
-                <rect x="29" y="323" width="32" height="10" rx="1" fill="#e44922"/>
-              </g>
-            </svg>
-          </button>
-          <button id="motor" aria-pressed="false" title="Toggle vinyl animation">Spin</button>
-          <button id="speed" aria-label="33⅓ RPM, switch to 45">33⅓ RPM</button>
-          <span class="model">MT–01</span>
+    <main class="content">
+      <section class="section hero">
+        <h1>Music archive</h1>
+        <div class="filters" role="group" aria-label="Filter albums">
+          <button aria-pressed="true" id="all">All records</button>
+          <button aria-pressed="false" id="rated">Rated</button>
         </div>
-      </div>
-      <div class="jacket" aria-live="polite">
-        <button class="art" aria-label="Open liner notes"><img src="covers/playboi-carti.webp" alt=""></button>
-        <h2 id="title"></h2>
-        <p id="artist"></p>
-        <button class="notes">Liner notes <span aria-hidden="true">↗</span></button>
-      </div>
-    </section>
+        <div class="drawer">
+          <button class="file" data-album="playboi-carti" data-artist="Playboi Carti" data-year="2017" aria-haspopup="dialog">
+            <span class="tab" aria-hidden="true">01</span>
+            <img src="covers/playboi-carti.webp" width="120" height="120" alt="">
+            <span class="name">Self Titled</span>
+            <span class="score">6.5/10</span>
+            <span hidden>A really solid debut album, thought the production was good but there were some dull sounding tracks. Overall impressed, my favorite would have to be location.</span>
+          </button>
+          <button class="file" data-album="die-lit" data-artist="Playboi Carti" data-year="2018" aria-haspopup="dialog">
+            <span class="tab" aria-hidden="true">02</span>
+            <img src="covers/die-lit.webp" width="120" height="120" alt="">
+            <span class="name">Die Lit</span>
+            <span class="score">7.5/10</span>
+            <span hidden>Production was really good, and the features also were a great addition. There are definitely still some filler tracks, but the features make up for it.</span>
+          </button>
+          <button class="file" data-album="whole-lotta-red" data-artist="Playboi Carti" data-year="2020" aria-haspopup="dialog">
+            <span class="tab" aria-hidden="true">03</span>
+            <img src="covers/whole-lotta-red.webp" width="120" height="120" alt="">
+            <span class="name">Whole Lotta Red</span>
+            <span class="score unrated">Unrated</span>
+            <span hidden>Raw, punk-inspired sound. Debuted at number one. A bold shift in direction that divided and defined a generation.</span>
+          </button>
+          <button class="file" data-album="music" data-artist="Playboi Carti" data-year="2025" aria-haspopup="dialog">
+            <span class="tab" aria-hidden="true">04</span>
+            <img src="covers/music.webp" width="120" height="120" alt="">
+            <span class="name">Music</span>
+            <span class="score unrated">Unrated</span>
+            <span hidden>His long-awaited third studio album.</span>
+          </button>
+          <button class="file" data-album="pink-heartz" data-artist="SoFaygo" data-year="2022" aria-haspopup="dialog">
+            <span class="tab" aria-hidden="true">05</span>
+            <img src="covers/pink-heartz.webp" width="120" height="120" alt="">
+            <span class="name">Pink Heartz</span>
+            <span class="score unrated">Unrated</span>
+            <span hidden>Debut studio album executively produced by Travis Scott. Features Ken Carson, Lil Uzi Vert, Don Toliver, and Gunna.</span>
+          </button>
+          <button class="file" data-album="rodeo" data-artist="Travis Scott" data-year="2015" aria-haspopup="dialog">
+            <span class="tab" aria-hidden="true">06</span>
+            <img src="covers/rodeo.webp" width="120" height="120" alt="">
+            <span class="name">Rodeo</span>
+            <span class="score unrated">Unrated</span>
+            <span hidden>Travis's debut album. "Antidote" and the cinematic production set the tone for everything that followed.</span>
+          </button>
+          <button class="file" data-album="birds-in-the-trap" data-artist="Travis Scott" data-year="2016" aria-haspopup="dialog">
+            <span class="tab" aria-hidden="true">07</span>
+            <img src="covers/birds-in-the-trap.webp" width="120" height="120" alt="">
+            <span class="name">Birds in the Trap Sing McKnight</span>
+            <span class="score unrated">Unrated</span>
+            <span hidden>"Goosebumps" with Kendrick Lamar. His first Billboard 200 number one.</span>
+          </button>
+          <button class="file" data-album="astroworld" data-artist="Travis Scott" data-year="2018" aria-haspopup="dialog">
+            <span class="tab" aria-hidden="true">08</span>
+            <img src="covers/astroworld.webp" width="120" height="120" alt="">
+            <span class="name">Astroworld</span>
+            <span class="score unrated">Unrated</span>
+            <span hidden>His magnum opus. Widespread critical acclaim and the peak of his creative vision.</span>
+          </button>
+          <button class="file" data-album="utopia" data-artist="Travis Scott" data-year="2023" aria-haspopup="dialog">
+            <span class="tab" aria-hidden="true">09</span>
+            <img src="covers/utopia.webp" width="120" height="120" alt="">
+            <span class="name">Utopia</span>
+            <span class="score unrated">Unrated</span>
+            <span hidden>His fourth consecutive number-one album. Ambitious scope and evolved production.</span>
+          </button>
+        </div>
+      </section>
 
-    <section class="collection" aria-label="Record collection">
-      <h2>Record collection</h2>
-      <div class="crate">
-        <button class="sleeve" data-album="playboi-carti" data-artist="Playboi Carti" data-year="2017" data-rating="6.5/10" title="Self Titled — Playboi Carti">
-          <img src="covers/playboi-carti.webp" width="120" height="120" alt="Self Titled">
-          <span hidden>A really solid debut album, thought the production was good but there were some dull sounding tracks. Overall impressed, my favorite would have to be location.</span>
-        </button>
-        <button class="sleeve" data-album="die-lit" data-artist="Playboi Carti" data-year="2018" data-rating="7.5/10" title="Die Lit — Playboi Carti">
-          <img src="covers/die-lit.webp" width="120" height="120" alt="Die Lit">
-          <span hidden>Production was really good, and the features also were a great addition. There are definitely still some filler tracks, but the features make up for it.</span>
-        </button>
-        <button class="sleeve" data-album="whole-lotta-red" data-artist="Playboi Carti" data-year="2020" data-rating="" title="Whole Lotta Red — Playboi Carti">
-          <img src="covers/whole-lotta-red.webp" width="120" height="120" alt="Whole Lotta Red">
-          <span hidden>Raw, punk-inspired sound. Debuted at number one. A bold shift in direction that divided and defined a generation.</span>
-        </button>
-        <button class="sleeve" data-album="music" data-artist="Playboi Carti" data-year="2025" data-rating="" title="Music — Playboi Carti">
-          <img src="covers/music.webp" width="120" height="120" alt="Music">
-          <span hidden>His long-awaited third studio album.</span>
-        </button>
-        <button class="sleeve" data-album="pink-heartz" data-artist="SoFaygo" data-year="2022" data-rating="" title="Pink Heartz — SoFaygo">
-          <img src="covers/pink-heartz.webp" width="120" height="120" alt="Pink Heartz">
-          <span hidden>Debut studio album executively produced by Travis Scott. Features Ken Carson, Lil Uzi Vert, Don Toliver, and Gunna.</span>
-        </button>
-        <button class="sleeve" data-album="rodeo" data-artist="Travis Scott" data-year="2015" data-rating="" title="Rodeo — Travis Scott">
-          <img src="covers/rodeo.webp" width="120" height="120" alt="Rodeo">
-          <span hidden>Travis's debut album. "Antidote" and the cinematic production set the tone for everything that followed.</span>
-        </button>
-        <button class="sleeve" data-album="birds-in-the-trap" data-artist="Travis Scott" data-year="2016" data-rating="" title="Birds in the Trap Sing McKnight — Travis Scott">
-          <img src="covers/birds-in-the-trap.webp" width="120" height="120" alt="Birds in the Trap Sing McKnight">
-          <span hidden>"Goosebumps" with Kendrick Lamar. His first Billboard 200 number one.</span>
-        </button>
-        <button class="sleeve" data-album="astroworld" data-artist="Travis Scott" data-year="2018" data-rating="" title="Astroworld — Travis Scott">
-          <img src="covers/astroworld.webp" width="120" height="120" alt="Astroworld">
-          <span hidden>His magnum opus. Widespread critical acclaim and the peak of his creative vision.</span>
-        </button>
-        <button class="sleeve" data-album="utopia" data-artist="Travis Scott" data-year="2023" data-rating="" title="Utopia — Travis Scott">
-          <img src="covers/utopia.webp" width="120" height="120" alt="Utopia">
-          <span hidden>His fourth consecutive number-one album. Ambitious scope and evolved production.</span>
-        </button>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <small>© 2026 Manraj Thandi</small>
-    <a href="https://github.com/Pocket-sys32">GitHub</a>
-    <a href="https://devpost.com/Pocket-sys32">Devpost</a>
-    <a href="https://linkedin.com/in/manraj-thandi">LinkedIn</a>
-  </footer>
+      <dialog aria-labelledby="albumTitle">
+        <form method="dialog"><button aria-label="Close album" autofocus>×</button></form>
+        <article aria-live="polite">
+          <div class="catalog"></div>
+          <img alt="" width="210" height="210">
+          <h2 id="albumTitle"></h2>
+          <div class="credit"></div>
+          <strong></strong>
+          <p></p>
+        </article>
+        <div class="browse">
+          <button id="previous">← Previous</button>
+          <button id="next">Next →</button>
+        </div>
+      </dialog>
 
-  <dialog aria-labelledby="noteTitle">
-    <form method="dialog"><button aria-label="Close liner notes" autofocus>×</button></form>
-    <img alt="">
-    <div class="paper">
-      <div class="eyebrow">Liner notes <strong id="rating"></strong></div>
-      <h2 id="noteTitle"></h2>
-      <p id="credit"></p>
-      <p id="review"></p>
-      <div class="controls">
-        <button data-step="-1" aria-label="Previous album">←</button>
-        <button data-step="1" aria-label="Next album">→</button>
-      </div>
-    </div>
-  </dialog>
+      <footer class="main-footer">
+        <p>© 2026 Manraj Thandi</p>
+      </footer>
+    </main>
+  </div>
+
   <script src="music.js"></script>
 </body>
 </html>
