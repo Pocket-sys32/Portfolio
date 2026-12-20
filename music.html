@@ -6,10 +6,10 @@
   <title>Music — Manraj Thandi</title>
   <meta name="description" content="Albums I've listened to and loved.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+  <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 </head>
 <body>
   <div class="layout">
@@ -38,54 +38,54 @@
       <section class="section music-section">
         <div class="bookshelf">
           <div class="shelf-viewport">
-            <button class="shelf-scroll shelf-scroll-left" type="button" aria-label="Scroll left">‹</button>
+            <button class="shelf-scroll shelf-scroll-left" type="button" aria-label="Previous album">‹</button>
             <div class="shelf-view">
               <div class="shelf-track" id="shelfTrack">
-                <a href="#music-playboi-carti" class="album-book" data-album="playboi-carti" data-index="0" style="--cover-url: url('https://lastfm.freetls.fastly.net/i/u/770x0/9115b9fbc7cf8db99d504319cdf6bd90.jpg#9115b9fbc7cf8db99d504319cdf6bd90')">
+                <a href="#music-playboi-carti" class="album-book active" data-album="playboi-carti" style="--cover-url: url('covers/playboi-carti.webp')">
                   <span class="book-spine"><span class="spine-title">Playboi Carti</span></span>
-                  <span class="book-cover"><img src="https://lastfm.freetls.fastly.net/i/u/770x0/9115b9fbc7cf8db99d504319cdf6bd90.jpg#9115b9fbc7cf8db99d504319cdf6bd90" alt="Playboi Carti"></span>
+                  <span class="book-cover"><img width="210" height="210" decoding="async" fetchpriority="high" src="covers/playboi-carti.webp" alt="Playboi Carti"></span>
                 </a>
-                <a href="#music-die-lit" class="album-book" data-album="die-lit" data-index="1" style="--cover-url: url('https://lastfm.freetls.fastly.net/i/u/770x0/d1761236c12379d3e1dfce76023231f6.jpg#d1761236c12379d3e1dfce76023231f6')">
+                <a href="#music-die-lit" class="album-book" data-album="die-lit" style="--cover-url: url('covers/die-lit.webp')">
                   <span class="book-spine"><span class="spine-title">Die Lit</span></span>
-                  <span class="book-cover"><img src="https://lastfm.freetls.fastly.net/i/u/770x0/d1761236c12379d3e1dfce76023231f6.jpg#d1761236c12379d3e1dfce76023231f6" alt="Die Lit"></span>
+                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/die-lit.webp" alt="Die Lit"></span>
                 </a>
-                <a href="#music-whole-lotta-red" class="album-book" data-album="whole-lotta-red" data-index="2" style="--cover-url: url('https://picsum.photos/200/200?random=3')">
+                <a href="#music-whole-lotta-red" class="album-book" data-album="whole-lotta-red" style="--cover-url: url('covers/whole-lotta-red.webp')">
                   <span class="book-spine"><span class="spine-title">Whole Lotta Red</span></span>
-                  <span class="book-cover"><img src="https://picsum.photos/200/200?random=3" alt="Whole Lotta Red"></span>
+                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/whole-lotta-red.webp" alt="Whole Lotta Red"></span>
                 </a>
-                <a href="#music-music" class="album-book" data-album="music" data-index="3" style="--cover-url: url('https://picsum.photos/200/200?random=4')">
+                <a href="#music-music" class="album-book" data-album="music" style="--cover-url: url('covers/music.webp')">
                   <span class="book-spine"><span class="spine-title">Music</span></span>
-                  <span class="book-cover"><img src="https://picsum.photos/200/200?random=4" alt="Music"></span>
+                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/music.webp" alt="Music"></span>
                 </a>
-                <a href="#music-pink-heartz" class="album-book" data-album="pink-heartz" data-index="4" style="--cover-url: url('https://picsum.photos/200/200?random=5')">
+                <a href="#music-pink-heartz" class="album-book" data-album="pink-heartz" style="--cover-url: url('covers/pink-heartz.webp')">
                   <span class="book-spine"><span class="spine-title">Pink Heartz</span></span>
-                  <span class="book-cover"><img src="https://picsum.photos/200/200?random=5" alt="Pink Heartz"></span>
+                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/pink-heartz.webp" alt="Pink Heartz"></span>
                 </a>
-                <a href="#music-rodeo" class="album-book" data-album="rodeo" data-index="5" style="--cover-url: url('https://picsum.photos/200/200?random=6')">
+                <a href="#music-rodeo" class="album-book" data-album="rodeo" style="--cover-url: url('covers/rodeo.webp')">
                   <span class="book-spine"><span class="spine-title">Rodeo</span></span>
-                  <span class="book-cover"><img src="https://picsum.photos/200/200?random=6" alt="Rodeo"></span>
+                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/rodeo.webp" alt="Rodeo"></span>
                 </a>
-                <a href="#music-birds-in-the-trap" class="album-book" data-album="birds-in-the-trap" data-index="6" style="--cover-url: url('https://picsum.photos/200/200?random=7')">
+                <a href="#music-birds-in-the-trap" class="album-book" data-album="birds-in-the-trap" style="--cover-url: url('covers/birds-in-the-trap.webp')">
                   <span class="book-spine"><span class="spine-title">Birds in the Trap Sing McKnight</span></span>
-                  <span class="book-cover"><img src="https://picsum.photos/200/200?random=7" alt="Birds in the Trap Sing McKnight"></span>
+                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/birds-in-the-trap.webp" alt="Birds in the Trap Sing McKnight"></span>
                 </a>
-                <a href="#music-astroworld" class="album-book" data-album="astroworld" data-index="7" style="--cover-url: url('https://picsum.photos/200/200?random=8')">
+                <a href="#music-astroworld" class="album-book" data-album="astroworld" style="--cover-url: url('covers/astroworld.webp')">
                   <span class="book-spine"><span class="spine-title">Astroworld</span></span>
-                  <span class="book-cover"><img src="https://picsum.photos/200/200?random=8" alt="Astroworld"></span>
+                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/astroworld.webp" alt="Astroworld"></span>
                 </a>
-                <a href="#music-utopia" class="album-book" data-album="utopia" data-index="8" style="--cover-url: url('https://picsum.photos/200/200?random=9')">
+                <a href="#music-utopia" class="album-book" data-album="utopia" style="--cover-url: url('covers/utopia.webp')">
                   <span class="book-spine"><span class="spine-title">Utopia</span></span>
-                  <span class="book-cover"><img src="https://picsum.photos/200/200?random=9" alt="Utopia"></span>
+                  <span class="book-cover"><img width="210" height="210" decoding="async" src="covers/utopia.webp" alt="Utopia"></span>
                 </a>
               </div>
             </div>
-            <button class="shelf-scroll shelf-scroll-right" type="button" aria-label="Scroll right">›</button>
+            <button class="shelf-scroll shelf-scroll-right" type="button" aria-label="Next album">›</button>
           </div>
           <div class="shelf-surface"></div>
         </div>
 
-        <div class="album-detail" id="albumDetail">
-          <article class="album-review" id="playboi-carti" data-album="playboi-carti">
+        <div class="album-detail" id="albumDetail" aria-live="polite">
+          <article class="album-review active" id="playboi-carti" data-album="playboi-carti">
             <div class="album-review-text">
               <h3>Self Titled</h3>
               <p class="album-meta">By: Playboi Carti • 2017 • 6.5/10</p>

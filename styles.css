@@ -138,6 +138,7 @@ a:hover {
 }
 
 .content {
+  min-width: 0;
   padding: 2.5rem 2rem 3rem;
   max-width: 38rem;
 }
@@ -260,7 +261,7 @@ a:hover {
 .shelf-view {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
+  overflow: clip;
   perspective: 1000px;
 }
 
@@ -304,8 +305,8 @@ a:hover {
 /* Album books — adammaj.com exact structure: spine + cover, both rotate in 3D */
 .album-book {
   --spine-w: 42px;
-  --cover-w: 168px;
-  --book-h: 210px;
+  --cover-w: min(210px, calc(100vw - 146px));
+  --book-h: var(--cover-w);
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -315,10 +316,14 @@ a:hover {
   height: var(--book-h);
   text-decoration: none;
   color: inherit;
-  outline: none;
   gap: 0;
   transition: width 500ms ease;
   perspective: 1000px;
+}
+
+.album-book:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .album-book.active {
@@ -350,7 +355,7 @@ a:hover {
   transform: rotateY(-60deg);
 }
 
-/* Cover — opens from 88.8deg (closed) to 30deg (open) */
+/* Cover — opens from 88.8deg (closed) to face forward (open) */
 .book-cover {
   position: relative;
   flex-shrink: 0;
@@ -364,13 +369,13 @@ a:hover {
 }
 
 .album-book.active .book-cover {
-  transform: rotateY(30deg);
+  transform: rotateY(0deg);
 }
 
 .book-cover img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   border-radius: 0 2px 2px 0;
   box-shadow: 4px 0 12px rgba(0,0,0,0.25);

@@ -1,9 +1,4 @@
 // Music page — adammaj.com style: spines expand to full cover, transform-based scroll
-const SPINE_WIDTH = 42;
-const COVER_WIDTH = 168;
-const ACTIVE_WIDTH = SPINE_WIDTH + COVER_WIDTH;
-const GAP = 11;
-
 const shelfTrack = document.getElementById('shelfTrack');
 const shelfView = document.querySelector('.shelf-view');
 const albumBooks = document.querySelectorAll('.album-book');
@@ -13,58 +8,34 @@ const scrollRightBtn = document.querySelector('.shelf-scroll-right');
 
 let scrollX = 0;
 let selectedIndex = 0;
-let isScrolling = false;
 let scrollInterval = null;
 
-function getItemWidth(index, activeIndex) {
-  return index === activeIndex ? ACTIVE_WIDTH : SPINE_WIDTH;
-}
-
-function getTotalWidth(activeIdx) {
-  let w = 0;
-  albumBooks.forEach((_, i) => {
-    w += getItemWidth(i, activeIdx) + GAP;
-  });
-  return w - GAP;
-}
-
-function getViewportWidth() {
-  return shelfView?.offsetWidth || 400;
-}
-
-function getMaxScroll(activeIdx) {
-  const total = getTotalWidth(activeIdx);
-  const viewport = getViewportWidth();
-  return Math.max(0, total - viewport);
-}
-
-function getItemOffset(index, activeIdx) {
-  let offset = 0;
-  for (let i = 0; i < index; i++) {
-    offset += getItemWidth(i, activeIdx) + GAP;
-  }
-  return offset;
-}
+// Measure the fixed inner faces, since the outer book width animates.
+const spine = shelfTrack.querySelector('.book-spine');
+const cover = shelfTrack.querySelector('.book-cover');
+let maxScroll = 0;
 
 function applyScroll() {
-  const max = getMaxScroll(selectedIndex);
-  scrollX = Math.max(0, Math.min(max, scrollX));
-  if (shelfTrack) {
-    shelfTrack.style.transform = `translateX(-${scrollX}px)`;
-  }
+  scrollX = Math.max(0, Math.min(maxScroll, scrollX));
+  shelfTrack.style.transform = `translateX(-${scrollX}px)`;
 }
 
 function centerSelected() {
-  const itemOffset = getItemOffset(selectedIndex, selectedIndex);
-  const itemWidth = getItemWidth(selectedIndex, selectedIndex);
-  const viewport = getViewportWidth();
-  scrollX = Math.max(0, itemOffset - viewport / 2 + itemWidth / 2);
+  const gap = parseFloat(getComputedStyle(shelfTrack).columnGap);
+  const step = spine.offsetWidth + gap;
+  const width = spine.offsetWidth + cover.offsetWidth;
+  const viewport = shelfView.clientWidth;
+  maxScroll = Math.max(0, step * (albumBooks.length - 1) + width - viewport);
+  scrollX = selectedIndex * step + (width - viewport) / 2;
   applyScroll();
 }
 
+window.addEventListener('resize', centerSelected);
+
 function showAlbum(albumId) {
   const idx = [...albumBooks].findIndex((b) => b.dataset.album === albumId);
-  if (idx >= 0) selectedIndex = idx;
+  selectedIndex = Math.max(0, idx);
+  albumId = albumBooks[selectedIndex].dataset.album;
 
   albumBooks.forEach((b) => b.classList.toggle('active', b.dataset.album === albumId));
   albumReviews.forEach((r) => r.classList.toggle('active', r.dataset.album === albumId));
@@ -74,18 +45,17 @@ function showAlbum(albumId) {
 }
 
 albumBooks.forEach((book) => {
+  book.addEventListener('focus', () => {
+    if (book.matches(':focus-visible')) showAlbum(book.dataset.album);
+  });
   book.addEventListener('click', (e) => {
     e.preventDefault();
-    const albumId = book.dataset.album;
-    const idx = parseInt(book.dataset.index, 10);
-    if (selectedIndex === idx) return;
-    showAlbum(albumId);
+    showAlbum(book.dataset.album);
   });
 });
 
 function startScroll(direction) {
   if (scrollInterval) return;
-  isScrolling = true;
   shelfTrack?.classList.add('scrolling');
   scrollInterval = setInterval(() => {
     scrollX += direction * 4;
@@ -96,30 +66,30 @@ function startScroll(direction) {
 function stopScroll() {
   clearInterval(scrollInterval);
   scrollInterval = null;
-  isScrolling = false;
   shelfTrack?.classList.remove('scrolling');
 }
 
-scrollLeftBtn?.addEventListener('mouseenter', () => startScroll(-1));
-scrollLeftBtn?.addEventListener('mouseleave', stopScroll);
-scrollRightBtn?.addEventListener('mouseenter', () => startScroll(1));
-scrollRightBtn?.addEventListener('mouseleave', stopScroll);
-
-scrollLeftBtn?.addEventListener('touchstart', (e) => {
-  e.preventDefault();
-  startScroll(-1);
+scrollLeftBtn.addEventListener('pointerenter', (e) => {
+  if (e.pointerType === 'mouse') startScroll(-1);
 });
-scrollLeftBtn?.addEventListener('touchend', stopScroll);
-scrollRightBtn?.addEventListener('touchstart', (e) => {
-  e.preventDefault();
-  startScroll(1);
+scrollLeftBtn.addEventListener('pointerleave', stopScroll);
+scrollRightBtn.addEventListener('pointerenter', (e) => {
+  if (e.pointerType === 'mouse') startScroll(1);
 });
-scrollRightBtn?.addEventListener('touchend', stopScroll);
+scrollRightBtn.addEventListener('pointerleave', stopScroll);
 
-// Init
-const hash = window.location.hash?.slice(1);
-if (hash?.startsWith('music-')) {
-  showAlbum(hash.replace('music-', ''));
-} else {
-  showAlbum(albumBooks[0]?.dataset.album || '');
+function stepAlbum(direction) {
+  stopScroll();
+  const index = Math.max(0, Math.min(albumBooks.length - 1, selectedIndex + direction));
+  showAlbum(albumBooks[index].dataset.album);
 }
+
+scrollLeftBtn.addEventListener('click', () => stepAlbum(-1));
+scrollRightBtn.addEventListener('click', () => stepAlbum(1));
+
+function readHash() {
+  showAlbum(window.location.hash.slice('#music-'.length));
+}
+
+window.addEventListener('hashchange', readHash);
+readHash();
