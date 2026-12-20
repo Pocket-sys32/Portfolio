@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1252 1252" width="256" height="256">
-  <rect width="1252" height="1252" fill="black"/>
-  <path fill="white" fill-rule="evenodd" d="
+  <path fill="#000" fill-rule="evenodd" d="
     M464 412
     C425 403 333 346 300 276 C269 210 286 135 210 128
     C146 122 112 204 192 268 C246 313 312 329 448 470
